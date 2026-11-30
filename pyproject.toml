@@ -42,3 +42,9 @@ packages = ["src/lightfall_voice"]
 [tool.ruff.lint]
 # Match lightfall-vibe: keep the pre-0.16 ruff default rule set.
 select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+# Repo root on sys.path so tests can import the smoke scripts in tools/
+# (tests/stt/test_service.py imports tools.stt_smoke). Bare `pytest`, as CI
+# runs it, does not put the cwd on sys.path; `python -m pytest` does.
+pythonpath = ["."]
